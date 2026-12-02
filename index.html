@@ -1,2 +1,150 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Project page</title></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DetailTune4D refines local contours and textures in dynamic Gaussian models. Explore 4D scene reconstructions, synchronized held-out views, and continuous close-ups from the Obs4D benchmark.">
+  <meta name="theme-color" content="#ffffff">
+  <title>DetailTune4D — A Plug-in for Refining Local Detail in Dynamic Gaussian Models</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactive-viewer.css">
+  <script defer src="site.js"></script>
+  <script defer src="interactive-viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header class="paper-heading" id="top">
+      <h1>DetailTune<span>4D</span></h1>
+      <p class="subtitle">A Plug-in for Refining Local Detail<br class="small-break"> in Dynamic Gaussian Models</p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/lllianggg/DetailTune4D" class="code-link"><b aria-hidden="true">&lt;/&gt;</b> Code</a>
+        <a href="#reconstruction">Reconstruction</a>
+        <a href="#interactive">Interactive view</a>
+        <a href="#results">Results</a>
+      </nav>
+    </header>
+
+    <section class="reconstruction" id="reconstruction" aria-labelledby="reconstruction-heading" aria-roledescription="carousel">
+      <h2 id="reconstruction-heading">4D Scene Reconstruction</h2>
+      <div class="reconstruction-stage">
+        <button type="button" class="scene-arrow previous" aria-label="Previous reconstruction page" aria-controls="reconstruction-grid" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="reconstruction-grid" id="reconstruction-grid">
+          <figure class="reconstruction-card">
+            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/crossing-orbit.mp4" poster="assets/reconstruction/crossing-orbit.webp" aria-label="Crossing the room. Scene 01, DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/crossing-orbit.mp4">Open the reconstruction video.</a></video>
+            <figcaption><strong>Crossing the room</strong></figcaption>
+          </figure>
+          <figure class="reconstruction-card">
+            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/leap-orbit.mp4" poster="assets/reconstruction/leap-orbit.webp" aria-label="A sheep in mid-leap. Scene 04, DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/leap-orbit.mp4">Open the reconstruction video.</a></video>
+            <figcaption><strong>A sheep in mid-leap</strong></figcaption>
+          </figure>
+          <figure class="reconstruction-card">
+            <video controls muted playsinline loop preload="none" width="1024" height="576" src="assets/reconstruction/nightstand-som.mp4" poster="assets/reconstruction/nightstand-som.webp" aria-label="Rolling beside the nightstand. Scene 05, DetailTune4D on Shape of Motion. A fixed crop of the moving training-camera reconstruction."><a href="assets/reconstruction/nightstand-som.mp4">Open the reconstruction video.</a></video>
+            <figcaption><strong>Rolling beside the nightstand</strong></figcaption>
+          </figure>
+          <figure class="reconstruction-card">
+            <video controls muted playsinline loop preload="none" width="1280" height="720" src="assets/reconstruction/world-maps-mosaic.mp4" poster="assets/reconstruction/world-maps-mosaic.webp" aria-label="By the world maps. Scene 03, DetailTune4D on MOSAIC-GS. A woman crosses in front of a man and two maps, seen from the moving training camera."><a href="assets/reconstruction/world-maps-mosaic.mp4">Open the reconstruction video.</a></video>
+            <figcaption><strong>By the world maps</strong></figcaption>
+          </figure>
+        </div>
+        <button type="button" class="scene-arrow next" aria-label="Next reconstruction page" aria-controls="reconstruction-grid" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="reconstruction-controls" hidden>
+        <div class="scene-pages" aria-label="Reconstruction pages" role="group"></div>
+      </div>
+      <span class="visually-hidden" role="status" id="reconstruction-status"></span>
+    </section>
+
+
+    <section class="abstract prose" id="abstract" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>Dynamic Gaussian models can reconstruct a moving subject from a single video, yet fine contours and textures can disappear in a novel view. DetailTune4D refines a pretrained model on its original training video. It uses motion trajectories to coordinate updates among Gaussians and allows individual Gaussians to take asymmetric shapes. We evaluate these changes on Obs4D by tracking the same surface detail over time in a held-out view. Across nine backbones and seven scenes, DetailTune4D raises mean PSNR by <strong>1.03 dB</strong> and reduces mean LPIPS-VGG by <strong>12.4%</strong> on tracked local crops.</p>
+    </section>
+
+    <section class="dt4d-viewer" id="interactive" aria-labelledby="dt4d-viewer-title"
+             data-dt4d-viewer data-start-frame="132">
+      <h2 id="dt4d-viewer-title">Interactive 4D View</h2>
+      <p class="dt4d-viewer__intro" id="dt4d-viewer-help">Drag left or right to change the view during playback, or use the timeline to explore any frame from all nine angles.</p>
+      <div class="dt4d-viewer__body">
+        <fieldset class="dt4d-viewer__scenes">
+          <legend class="visually-hidden">Choose an interactive scene</legend>
+          <label class="dt4d-viewer__choice">
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-04" data-angles="-3,-2.25,-1.5,-0.75,0,0.75,1.5,2.25,3" data-description="Scene 04, a sheep leaping in a living room" checked>
+            <span><img src="assets/interactive/scene-04/poster.webp" width="60" height="34" alt="">Leaping sheep</span>
+          </label>
+          <label class="dt4d-viewer__choice">
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-01" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="Scene 01, a person and a white cow in a bedroom">
+            <span><img src="assets/interactive/scene-01/poster.webp" width="60" height="34" alt="">Crossing the room</span>
+          </label>
+          <label class="dt4d-viewer__choice">
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-03" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="Scene 03, two people in a room with world maps">
+            <span><img src="assets/interactive/scene-03/poster.webp" width="60" height="34" alt="">By the world maps</span>
+          </label>
+        </fieldset>
+        <div class="dt4d-viewer__stage" tabindex="0" role="group" aria-label="Scene 04, a sheep crossing the living room"
+             aria-describedby="dt4d-viewer-help" aria-keyshortcuts="ArrowLeft ArrowRight Space">
+          <div class="dt4d-viewer__film" aria-hidden="true"></div>
+          <img class="dt4d-viewer__poster" src="assets/interactive/scene-04/poster.webp" alt="A sheep crossing the living room in Scene 04">
+        </div>
+        <div class="dt4d-viewer__controls">
+          <button type="button" class="dt4d-viewer__play" disabled aria-label="Play animation">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path class="dt4d-viewer__play-icon" d="M4 2.4a.65.65 0 0 1 .96-.57l9.2 5.6a.65.65 0 0 1 0 1.13l-9.2 5.6a.65.65 0 0 1-.96-.56z"/>
+              <path class="dt4d-viewer__pause-icon" d="M3.3 2.4h3.3v11.2H3.3zm6.1 0h3.3v11.2H9.4z"/>
+            </svg>
+            <span>Play</span>
+          </button>
+          <label class="dt4d-viewer__control">
+            <span>Time</span>
+            <input data-control="time" type="range" min="0" max="299" step="1" value="132" aria-label="Time" aria-valuetext="4.40 seconds" disabled>
+            <output data-value="time" aria-live="off">4.40 s</output>
+          </label>
+          <label class="dt4d-viewer__control">
+            <span>View angle</span>
+            <input data-control="angle" type="range" min="-3" max="3" step="0.75" value="0" aria-label="View angle" aria-valuetext="0 degrees" disabled>
+          </label>
+        </div>
+        <p class="dt4d-viewer__status" role="status" hidden></p>
+        <noscript><p>Enable JavaScript to explore the scene.</p></noscript>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <h3>Full view and close-up</h3>
+      <figure class="teaser">
+        <video id="teaser" controls muted playsinline preload="metadata" src="assets/feature.mp4" poster="assets/feature.webp" data-desktop="assets/feature" data-mobile="assets/feature-mobile" aria-label="The animal beside the nightstand. Held-out reference, native MOSAIC-GS and DetailTune4D, with synchronized close-ups."><a href="assets/feature.mp4">Open the comparison video.</a></video>
+        <figcaption><strong>Rolling beside the nightstand.</strong> Watch the raised legs as the animal rolls onto its back. The box marks the region shown in the close-ups.</figcaption>
+      </figure>
+
+      <h3 class="comparison-heading">Continuous close-ups</h3>
+      <p class="section-intro">Each close-up follows one detail through all 300 frames of a ten-second shot. The reference, native model, and DetailTune4D use the same crop on every frame and play together at the original 30 fps.</p>
+      <div class="detail-gallery">
+        <figure class="detail">
+          <figcaption><strong>The shape of a bent hind leg</strong></figcaption>
+          <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
+          <video controls muted playsinline preload="none" src="assets/detail-leg.mp4" poster="assets/detail-leg.webp" data-desktop="assets/detail-leg" data-mobile="assets/detail-mobile-leg" aria-label="The shape of a bent hind leg. Scene 01, Shape of Motion. Reference, native, and refined renderings."><a href="assets/detail-leg.mp4">Open the comparison video.</a></video>
+          <p class="viewing-note">As the animal bends its leg, the hoof tip remains distinct from the leg behind it.</p>
+        </figure>
+        <figure class="detail">
+          <figcaption><strong>A gesture by the bed</strong></figcaption>
+          <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
+          <video controls muted playsinline preload="none" src="assets/detail-arm.mp4" poster="assets/detail-arm.webp" data-desktop="assets/detail-arm" data-mobile="assets/detail-mobile-arm" aria-label="A gesture by the bed. Scene 06, GauFRe. Reference, native, and refined renderings."><a href="assets/detail-arm.mp4">Open the comparison video.</a></video>
+          <p class="viewing-note">Follow the blue sleeve to the wrist as the person extends an arm.</p>
+        </figure>
+      </div>
+
+      <h3 class="full-heading">Full-scene comparison</h3>
+      <p class="section-intro">The reference comes from the held-out camera. The native backbone and its DetailTune4D version start from the same checkpoint and receive 19,456 additional updates.</p>
+      <div class="scene-gallery">
+        <figure class="scene">
+          <figcaption><strong>A sheep in motion</strong></figcaption>
+          <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
+          <video controls muted playsinline preload="none" src="assets/full-04-compdyn.mp4" poster="assets/full-04-compdyn.webp" data-desktop="assets/full-04-compdyn" data-mobile="assets/mobile-04-compdyn" aria-label="A sheep in motion. Scene 04, CompDyn. Reference, native, and refined renderings."><a href="assets/full-04-compdyn.mp4">Open the comparison video.</a></video>
+          <p class="viewing-note">Follow the ears and hind legs as the sheep moves across the room.</p>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer><a href="#top">DetailTune4D</a><a href="https://github.com/lllianggg/DetailTune4D">Research repository</a></footer>
+</body>
+</html>
