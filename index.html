@@ -30,19 +30,19 @@
         <button type="button" class="scene-arrow previous" aria-label="Previous reconstruction page" aria-controls="reconstruction-grid" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="reconstruction-grid" id="reconstruction-grid">
           <figure class="reconstruction-card">
-            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/crossing-orbit.mp4" poster="assets/reconstruction/crossing-orbit.webp" aria-label="Crossing the room. Scene 01, DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/crossing-orbit.mp4">Open the reconstruction video.</a></video>
+            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/crossing-orbit.mp4" poster="assets/reconstruction/crossing-orbit.webp" aria-label="Crossing the room. DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/crossing-orbit.mp4">Open the reconstruction video.</a></video>
             <figcaption><strong>Crossing the room</strong></figcaption>
           </figure>
           <figure class="reconstruction-card">
-            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/leap-orbit.mp4" poster="assets/reconstruction/leap-orbit.webp" aria-label="A sheep in mid-leap. Scene 04, DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/leap-orbit.mp4">Open the reconstruction video.</a></video>
+            <video controls muted playsinline loop preload="none" width="896" height="504" src="assets/reconstruction/leap-orbit.mp4" poster="assets/reconstruction/leap-orbit.webp" aria-label="A sheep in mid-leap. DetailTune4D on Shape of Motion. Novel camera path."><a href="assets/reconstruction/leap-orbit.mp4">Open the reconstruction video.</a></video>
             <figcaption><strong>A sheep in mid-leap</strong></figcaption>
           </figure>
           <figure class="reconstruction-card">
-            <video controls muted playsinline loop preload="none" width="1024" height="576" src="assets/reconstruction/nightstand-som.mp4" poster="assets/reconstruction/nightstand-som.webp" aria-label="Rolling beside the nightstand. Scene 05, DetailTune4D on Shape of Motion. A fixed crop of the moving training-camera reconstruction."><a href="assets/reconstruction/nightstand-som.mp4">Open the reconstruction video.</a></video>
+            <video controls muted playsinline loop preload="none" width="1024" height="576" src="assets/reconstruction/nightstand-som.mp4" poster="assets/reconstruction/nightstand-som.webp" aria-label="Rolling beside the nightstand. DetailTune4D on Shape of Motion. A fixed crop of the moving training-camera reconstruction."><a href="assets/reconstruction/nightstand-som.mp4">Open the reconstruction video.</a></video>
             <figcaption><strong>Rolling beside the nightstand</strong></figcaption>
           </figure>
           <figure class="reconstruction-card">
-            <video controls muted playsinline loop preload="none" width="1280" height="720" src="assets/reconstruction/world-maps-mosaic.mp4" poster="assets/reconstruction/world-maps-mosaic.webp" aria-label="By the world maps. Scene 03, DetailTune4D on MOSAIC-GS. A woman crosses in front of a man and two maps, seen from the moving training camera."><a href="assets/reconstruction/world-maps-mosaic.mp4">Open the reconstruction video.</a></video>
+            <video controls muted playsinline loop preload="none" width="1280" height="720" src="assets/reconstruction/world-maps-mosaic.mp4" poster="assets/reconstruction/world-maps-mosaic.webp" aria-label="By the world maps. DetailTune4D on MOSAIC-GS. A woman crosses in front of a man and two maps, seen from the moving training camera."><a href="assets/reconstruction/world-maps-mosaic.mp4">Open the reconstruction video.</a></video>
             <figcaption><strong>By the world maps</strong></figcaption>
           </figure>
         </div>
@@ -63,27 +63,27 @@
     <section class="dt4d-viewer" id="interactive" aria-labelledby="dt4d-viewer-title"
              data-dt4d-viewer data-start-frame="132">
       <h2 id="dt4d-viewer-title">Interactive 4D View</h2>
-      <p class="dt4d-viewer__intro" id="dt4d-viewer-help">Drag left or right to change the view during playback, or use the timeline to explore any frame from all nine angles.</p>
+      <p class="dt4d-viewer__intro" id="dt4d-viewer-help">Drag to change the viewpoint during playback. Use the timeline to explore any frame from nine angles.</p>
       <div class="dt4d-viewer__body">
         <fieldset class="dt4d-viewer__scenes">
           <legend class="visually-hidden">Choose an interactive scene</legend>
           <label class="dt4d-viewer__choice">
-            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-04" data-angles="-3,-2.25,-1.5,-0.75,0,0.75,1.5,2.25,3" data-description="Scene 04, a sheep leaping in a living room" checked>
-            <span><img src="assets/interactive/scene-04/poster.webp" width="60" height="34" alt="">Leaping sheep</span>
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="leaping-sheep" data-angles="-3,-2.25,-1.5,-0.75,0,0.75,1.5,2.25,3" data-description="A sheep leaping in a living room" checked>
+            <span><img src="assets/interactive/leaping-sheep/poster.webp" width="60" height="34" alt="">Leaping sheep</span>
           </label>
           <label class="dt4d-viewer__choice">
-            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-01" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="Scene 01, a person and a white cow in a bedroom">
-            <span><img src="assets/interactive/scene-01/poster.webp" width="60" height="34" alt="">Crossing the room</span>
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="crossing-the-room" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="A person and a white cow in a bedroom">
+            <span><img src="assets/interactive/crossing-the-room/poster.webp" width="60" height="34" alt="">Crossing the room</span>
           </label>
           <label class="dt4d-viewer__choice">
-            <input class="visually-hidden" type="radio" name="dt4d-scene" value="scene-03" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="Scene 03, two people in a room with world maps">
-            <span><img src="assets/interactive/scene-03/poster.webp" width="60" height="34" alt="">By the world maps</span>
+            <input class="visually-hidden" type="radio" name="dt4d-scene" value="world-maps" data-angles="-1.5,-1.125,-0.75,-0.375,0,0.375,0.75,1.125,1.5" data-description="Two people in a room with world maps">
+            <span><img src="assets/interactive/world-maps/poster.webp" width="60" height="34" alt="">By the world maps</span>
           </label>
         </fieldset>
-        <div class="dt4d-viewer__stage" tabindex="0" role="group" aria-label="Scene 04, a sheep crossing the living room"
+        <div class="dt4d-viewer__stage" tabindex="0" role="group" aria-label="A sheep crossing the living room"
              aria-describedby="dt4d-viewer-help" aria-keyshortcuts="ArrowLeft ArrowRight Space">
           <div class="dt4d-viewer__film" aria-hidden="true"></div>
-          <img class="dt4d-viewer__poster" src="assets/interactive/scene-04/poster.webp" alt="A sheep crossing the living room in Scene 04">
+          <img class="dt4d-viewer__poster" src="assets/interactive/leaping-sheep/poster.webp" alt="A sheep crossing the living room">
         </div>
         <div class="dt4d-viewer__controls">
           <button type="button" class="dt4d-viewer__play" disabled aria-label="Play animation">
@@ -122,13 +122,13 @@
         <figure class="detail">
           <figcaption><strong>The shape of a bent hind leg</strong></figcaption>
           <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
-          <video controls muted playsinline preload="none" src="assets/detail-leg.mp4" poster="assets/detail-leg.webp" data-desktop="assets/detail-leg" data-mobile="assets/detail-mobile-leg" aria-label="The shape of a bent hind leg. Scene 01, Shape of Motion. Reference, native, and refined renderings."><a href="assets/detail-leg.mp4">Open the comparison video.</a></video>
+          <video controls muted playsinline preload="none" src="assets/detail-leg.mp4" poster="assets/detail-leg.webp" data-desktop="assets/detail-leg" data-mobile="assets/detail-mobile-leg" aria-label="The shape of a bent hind leg. Shape of Motion. Reference, native, and refined renderings."><a href="assets/detail-leg.mp4">Open the comparison video.</a></video>
           <p class="viewing-note">As the animal bends its leg, the hoof tip remains distinct from the leg behind it.</p>
         </figure>
         <figure class="detail">
           <figcaption><strong>A gesture by the bed</strong></figcaption>
           <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
-          <video controls muted playsinline preload="none" src="assets/detail-arm.mp4" poster="assets/detail-arm.webp" data-desktop="assets/detail-arm" data-mobile="assets/detail-mobile-arm" aria-label="A gesture by the bed. Scene 06, GauFRe. Reference, native, and refined renderings."><a href="assets/detail-arm.mp4">Open the comparison video.</a></video>
+          <video controls muted playsinline preload="none" src="assets/detail-arm.mp4" poster="assets/detail-arm.webp" data-desktop="assets/detail-arm" data-mobile="assets/detail-mobile-arm" aria-label="A gesture by the bed. GauFRe. Reference, native, and refined renderings."><a href="assets/detail-arm.mp4">Open the comparison video.</a></video>
           <p class="viewing-note">Follow the blue sleeve to the wrist as the person extends an arm.</p>
         </figure>
       </div>
@@ -139,7 +139,7 @@
         <figure class="scene">
           <figcaption><strong>A sheep in motion</strong></figcaption>
           <div class="pane-labels" aria-hidden="true"><span>Reference</span><span>Native</span><span>DetailTune4D</span></div>
-          <video controls muted playsinline preload="none" src="assets/full-04-compdyn.mp4" poster="assets/full-04-compdyn.webp" data-desktop="assets/full-04-compdyn" data-mobile="assets/mobile-04-compdyn" aria-label="A sheep in motion. Scene 04, CompDyn. Reference, native, and refined renderings."><a href="assets/full-04-compdyn.mp4">Open the comparison video.</a></video>
+          <video controls muted playsinline preload="none" src="assets/full-view-sheep.mp4" poster="assets/full-view-sheep.webp" data-desktop="assets/full-view-sheep" data-mobile="assets/mobile-full-view-sheep" aria-label="A sheep in motion. CompDyn. Reference, native, and refined renderings."><a href="assets/full-view-sheep.mp4">Open the comparison video.</a></video>
           <p class="viewing-note">Follow the ears and hind legs as the sheep moves across the room.</p>
         </figure>
       </div>
